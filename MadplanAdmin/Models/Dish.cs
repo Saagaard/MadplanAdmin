@@ -1,0 +1,12 @@
+﻿namespace MadplanAdmin.Models;
+
+public class Dish()
+{
+    public string Name { get; set; } = string.Empty;
+    public string[] Ingredients { get; set; } = [];
+    public int Meals { get; set; }
+    public bool Vegan { get; set; }
+    public string Recipe { get; set; } = string.Empty;
+    
+    
+}
