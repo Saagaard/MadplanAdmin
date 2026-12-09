@@ -1,4 +1,4 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -7,16 +7,25 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="MadplanAdmin.Views.ViewDishes"
         x:DataType="viewModels:ViewModelDishes"
-        Opened="OnOpened"
-        Title="ViewDishes">
+        >
     
     <Grid
         ColumnDefinitions="300, 1*"
         RowDefinitions="1*"
         x:Name="MainGrid"
+        Background="Gray"
     >
-        <StackPanel Grid.Column="0" Background="Aqua"></StackPanel>
-        <StackPanel Grid.Column="1" Background="BlueViolet">
+        <Border Grid.Column="0" Background="ForestGreen"
+                BorderBrush="White"
+                BorderThickness="2"
+                CornerRadius="3"
+                Padding="10" Margin="0">
+            <StackPanel Background="ForestGreen">
+                <Label HorizontalAlignment="Center" FontSize="28" Margin="0 0 0 20 ">Admin-side</Label>
+                <Button Background="ForestGreen" Click="OnCreate" HorizontalAlignment="Center" BorderBrush="White" BorderThickness="1">Lav en ny ret</Button>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Column="1" Background="BlueViolet">
             <ListBox ItemsSource="{Binding Dishes}">
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -26,22 +35,22 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="models:Dish">
                         <Border Background="Gray"
-                                BorderBrush="Black"
+                                BorderBrush="White"
                                 BorderThickness="2"
                                 CornerRadius="3"
-                                Padding="10" Margin="10">
+                                Padding="0" Margin="10">
                             
-                            <Grid ColumnDefinitions="1* 1*" RowDefinitions="1* 2* 1*">
-                                <TextBlock Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Name}" FontWeight="Bold" />
-                                <TextBlock Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Height="150">Placeholder</TextBlock>
-                                <Button Grid.Row="2" Grid.Column="0"> Edit</Button>
-                                <Button Grid.Row="2" Grid.Column="1">Delete</Button>
+                            <Grid ColumnDefinitions="1* 1*" RowDefinitions="1* 2* 1*" Background="ForestGreen" Height="200">
+                                <TextBlock Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="26" FontWeight="Bold" />
+                                <TextBlock Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1"></TextBlock>
+                                <Button Grid.Row="2" Grid.Column="0" Background="Orange" HorizontalAlignment="Center" VerticalAlignment="Center" Click="Button_OnEdit"> Edit</Button>
+                                <Button Grid.Row="2" Grid.Column="1" Background="Red" HorizontalAlignment="Center" Click="Button_OnDelete">Delete</Button>
                             </Grid>
                             
                         </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-        </StackPanel>
+        </Grid>
     </Grid>
-</Window>
+</UserControl>
