@@ -12,6 +12,7 @@
     <Grid
         ColumnDefinitions="300, 1*"
         RowDefinitions="1*"
+        Background="LightSlateGray"
         x:Name="MainGrid"
     >
         <Border Grid.Column="0" Background="ForestGreen"
@@ -23,7 +24,7 @@
                 <Label HorizontalAlignment="Center" FontSize="28" Margin="0 0 0 20 ">Admin-side</Label>
             </StackPanel>
         </Border>
-        <StackPanel Grid.Column="1" Background="BlueViolet">
+        <StackPanel Grid.Column="1" Background="LightSlateGray" Margin="10">
             <Button Click="GoBack">Gå tilbage</Button>
             <Label>Navn</Label>
             <TextBox x:Name="TBoxName" Text="{Binding SelectedDish.Name, Mode=TwoWay}"></TextBox>
