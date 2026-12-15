@@ -1,5 +1,6 @@
 ﻿namespace MadplanAdmin.Models;
 
+// Stores the data for one dish
 public class Dish()
 {
     public string Id { get; set; } = string.Empty;

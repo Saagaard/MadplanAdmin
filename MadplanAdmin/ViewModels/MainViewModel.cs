@@ -10,6 +10,7 @@ public partial class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
+        // Start on the login screen and show the dish list after successful login
         var login = new ViewModelLogin();
         login.LoginSucceeded += (_, _) =>
             CurrentViewModel = new ViewModelDishes();
@@ -19,6 +20,7 @@ public partial class MainViewModel : ViewModelBase
     
     public void ShowCreateDish()
     {
+        // Show the creation screen and return to the refreshed list after completion
         var createDish = new ViewModelCreateDish();
         createDish.DishCreated += (_, _) =>
             CurrentViewModel = new ViewModelDishes();
@@ -28,6 +30,7 @@ public partial class MainViewModel : ViewModelBase
     
     public void ShowUpdateDish(Dish dish)
     {
+        // Show the editor for the selected dish and return to the list after completion
         var updateDish = new ViewModelUpdateDish(dish);
         updateDish.DishUpdated += (_, _) =>
             CurrentViewModel = new ViewModelDishes();

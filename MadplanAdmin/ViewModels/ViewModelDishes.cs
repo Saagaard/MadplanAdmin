@@ -18,6 +18,7 @@ public partial class ViewModelDishes : ViewModelBase
     
     public ViewModelDishes()
     {
+        // Load the list as soon as this view model is created
         _ = LoadDishesAsync();
     }
 
@@ -39,9 +40,10 @@ public partial class ViewModelDishes : ViewModelBase
     {
         // Establish new http client and call the API
         using var client = new HttpClient();
-        // Collect all dishes in a list
+        // Send the delete request for the selected dish
         using var response = await client.DeleteAsync($"http://localhost:8080/dishes/{dish.Id}");
         response.EnsureSuccessStatusCode();
+        // Remove the dish from the displayed list after the API confirms deletion
         Dishes.Remove(dish);
     }
 }

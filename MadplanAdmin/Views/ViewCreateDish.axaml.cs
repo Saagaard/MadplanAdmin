@@ -20,7 +20,7 @@ public partial class ViewCreateDish : UserControl
         if (DataContext is ViewModelCreateDish viewModel)
         {
 
-            // If parsing succeeds, set meals' value to that integer
+            // Reject meal counts that cannot be parsed as integers
             if (!int.TryParse(NumMeals.Text, out var meals))
             {
                 NumMeals.Text = "Enter a valid number";
@@ -28,6 +28,7 @@ public partial class ViewCreateDish : UserControl
             }
     
 
+            // Convert the form values into the dish model sent to the view model
             var newDish = new Dish
             {
                 Name = TBoxName.Text ?? string.Empty,
